@@ -1,229 +1,676 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>हरेकरवाडी प्रीमियर लीग नोंदणी</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@600;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#164b35">
+
+<title>हरेकरवाडी प्रीमियर लीग | HPL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-  :root {
-    --chalk: #f5f6f1;
-    --pitch: #1f4d3a;
-    --turf: #2f6b52;
-    --seam: #b3261e;
-    --ink: #1c2420;
-    --line: #d3d9d2;
-    --muted: #5f6b64;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--chalk); color: var(--ink);
-    font-family: "Noto Sans Devanagari", system-ui, sans-serif; line-height: 1.6;
-  }
-  header { background: var(--pitch); color: #fff; padding: 36px 20px 30px; }
-  header div, main { max-width: 1040px; margin: 0 auto; }
-  h1 { font-family: "Noto Serif Devanagari", Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 5vw, 3rem); margin: 0 0 6px; line-height: 1.25; }
-  header p { margin: 0; color: #cfe3d8; max-width: 52ch; }
-  main { padding: 28px 20px 60px; display: grid; gap: 36px; }
-  h2 { font-family: "Noto Serif Devanagari", Georgia, serif; font-size: 1.5rem; margin: 0 0 14px; }
+:root {
+  --green: #164b35;
+  --light-green: #e8f3eb;
+  --red: #c0392b;
+  --bg: #f4f7f3;
+  --white: #ffffff;
+  --text: #202b24;
+  --muted: #718078;
+  --border: #dce5dd;
+}
 
-  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px 18px; }
-  .full { grid-column: 1 / -1; }
-  label { display: block; font-size: .92rem; font-weight: 600; margin-bottom: 4px; }
-  input, select {
-    width: 100%; padding: 10px 12px; font: inherit; color: inherit;
-    background: #fff; border: 1.5px solid var(--line); border-radius: 6px;
-  }
-  input:focus, select:focus, button:focus-visible { outline: 3px solid #8fc4ac; border-color: var(--turf); }
-  small { color: var(--muted); font-weight: 400; }
-  .actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  button {
-    font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 6px;
-    padding: 12px 22px; background: var(--seam); color: #fff;
-  }
-  button:hover { background: #962019; }
-  button.quiet { background: transparent; color: var(--seam); padding: 4px 8px; }
-  button.quiet:hover { background: #f3dcda; }
-  #msg { font-weight: 500; }
-  #msg.ok { color: var(--turf); }
-  #msg.err { color: var(--seam); }
+* {
+  box-sizing: border-box;
+}
 
-  .filters { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-  .filters select { width: auto; }
-  .table-wrap { overflow-x: auto; background: #fff; border: 1.5px solid var(--line); border-radius: 8px; }
-  table { width: 100%; border-collapse: collapse; min-width: 640px; }
-  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: .95rem; }
-  th { background: #eaeee8; font-weight: 600; }
-  tr:last-child td { border-bottom: 0; }
-  .empty { padding: 28px; color: var(--muted); text-align: center; }
-  @media (prefers-reduced-motion: no-preference) { button { transition: background .15s; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans Devanagari", sans-serif;
+}
+
+.container {
+  width: min(100% - 28px, 1000px);
+  margin: auto;
+}
+
+header {
+  background: linear-gradient(135deg, #103c2b, #26734e);
+  color: white;
+  padding: 35px 15px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 42px;
+}
+
+header h1 {
+  font-size: clamp(25px, 5vw, 38px);
+  margin: 8px 0;
+}
+
+header p {
+  color: #d9eee1;
+  margin: 0;
+  font-size: 14px;
+}
+
+main {
+  padding: 25px 0 50px;
+}
+
+.section {
+  background: white;
+  padding: 22px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 12px #00000008;
+}
+
+h2 {
+  color: var(--green);
+  font-size: 21px;
+  margin: 0 0 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+input, select {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #81bd98;
+  border-color: var(--green);
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 20px;
+  background: var(--red);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 46px;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.submit-btn {
+  width: 100%;
+  background: var(--green);
+}
+
+.submit-btn:hover {
+  background: #103c2b;
+}
+
+#msg {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.ok { color: var(--green); }
+.err { color: var(--red); }
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: var(--light-green);
+  padding: 14px 8px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 22px;
+  color: var(--green);
+}
+
+.stat span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background: var(--light-green);
+}
+
+.status-select {
+  min-height: 38px;
+  padding: 5px;
+  font-size: 12px;
+}
+
+.delete-btn {
+  background: #fce9e7;
+  color: var(--red);
+  padding: 7px 10px;
+  min-height: 36px;
+}
+
+.player-cards {
+  display: none;
+  gap: 12px;
+}
+
+.player-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.player-card h3 {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: 17px;
+}
+
+.player-card p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.card-actions select {
+  min-width: 0;
+}
+
+.empty {
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  padding: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 27px 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    gap: 6px;
+  }
+
+  .stat strong {
+    font-size: 19px;
+  }
+
+  .table-wrap {
+    display: none;
+  }
+
+  .player-cards {
+    display: grid;
+  }
+
+  .submit-btn {
+    min-height: 52px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <div>
-    <h1>हरेकरवाडी प्रीमियर लीग नोंदणी</h1>
-    <p>तुमची माहिती भरा. बोली सुरू होण्यापूर्वी लिलाव समिती तुमची नोंदणी तपासेल.</p>
+  <div class="container">
+    <div class="logo">🏏</div>
+    <h1>हरेकरवाडी प्रीमियर लीग</h1>
+    <p>HAREKARWADI PREMIER LEAGUE | २०२६–२७</p>
+    <p>खेळाडू नोंदणी व लिलाव प्रक्रिया</p>
   </div>
 </header>
 
-<main>
-  <section>
-    <h2>खेळाडूची नोंदणी करा</h2>
-    <form id="playerForm" novalidate>
-      <div><label for="full_name">पूर्ण नाव</label><input id="full_name" name="full_name" required></div>
-      <div><label for="age">वय</label><input id="age" name="age" type="number" min="14" max="50" required></div>
-      <div><label for="city">वाडी</label><input id="city" name="city" required></div>
-      <div><label for="phone">फोन नंबर <small>(१० अंकी)</small></label><input id="phone" name="phone" inputmode="numeric" required></div>
-      <div>
-        <label for="role">खेळण्याची भूमिका</label>
-        <select id="role" name="role" required>
-          <option value="">भूमिका निवडा</option>
-          <option value="Batsman">फलंदाज</option>
-          <option value="Bowler">गोलंदाज</option>
-          <option value="All-rounder">अष्टपैलू</option>
-          <option value="Wicket-keeper">यष्टिरक्षक</option>
-        </select>
-      </div>
-      <div>
-        <label for="batting_style">फलंदाजीची शैली</label>
-        <select id="batting_style" name="batting_style">
-          <option value="">लागू नाही</option>
-          <option>उजव्या हाताचा फलंदाज</option>
-          <option>डाव्या हाताचा फलंदाज</option>
-        </select>
-      </div>
-      <div>
-        <label for="bowling_style">गोलंदाजीची शैली</label>
-        <select id="bowling_style" name="bowling_style">
-          <option value="">लागू नाही</option>
-          <option>उजव्या हाताने वेगवान</option>
-          <option>उजव्या हाताने मध्यमगती</option>
-          <option>उजव्या हाताने ऑफ-स्पिन</option>
-          <option>उजव्या हाताने लेग-स्पिन</option>
-          <option>डाव्या हाताने वेगवान</option>
-          <option>डाव्या हाताने मध्यमगती</option>
-          <option>डाव्या हाताने ऑर्थोडॉक्स</option>
-          <option>डाव्या हाताने रिस्ट-स्पिन</option>
-        </select>
-      </div>
-      <div><label for="experience_years">अनुभव (वर्षे)</label><input id="experience_years" name="experience_years" type="number" min="0" max="40" value="0"></div>
-      <div class="full actions">
-        <button type="submit">खेळाडू नोंदवा</button>
-        <span id="msg" role="status"></span>
-      </div>
-    </form>
-  </section>
+<main class="container">
 
-  <section>
-    <h2>नोंदणी झालेले खेळाडू</h2>
-    <div class="filters">
-      <select id="fRole" aria-label="भूमिकेनुसार फिल्टर">
-        <option value="">सर्व भूमिका</option>
-        <option value="Batsman">फलंदाज</option>
-        <option value="Bowler">गोलंदाज</option>
-        <option value="All-rounder">अष्टपैलू</option>
-        <option value="Wicket-keeper">यष्टिरक्षक</option>
-      </select>
-      <select id="fStatus" aria-label="स्थितीनुसार फिल्टर">
-        <option value="">सर्व स्थिती</option>
-        <option value="registered">नोंदणीकृत</option>
-        <option value="sold">विकला गेला</option>
-        <option value="unsold">न विकलेला</option>
-      </select>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr>
-          <th>नाव</th><th>भूमिका</th><th>वाडी</th><th>वय</th><th>स्थिती</th><th></th>
-        </tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <div id="empty" class="empty" hidden>अजून कोणताही खेळाडू नाही. वर पहिल्या खेळाडूची नोंदणी करा.</div>
-    </div>
-  </section>
+<section class="section">
+<h2>🏏 खेळाडूची नोंदणी करा</h2>
+
+<form id="playerForm" novalidate>
+<div class="form-grid">
+
+<div class="field">
+<label for="full_name">पूर्ण नाव *</label>
+<input id="full_name" name="full_name" placeholder="तुमचे पूर्ण नाव" required>
+</div>
+
+<div class="field">
+<label for="age">वय *</label>
+<input id="age" name="age" type="number" min="14" max="50" placeholder="वय" required>
+</div>
+
+<div class="field">
+<label for="city">वाडी *</label>
+<input id="city" name="city" placeholder="वाडीचे नाव" required>
+</div>
+
+<div class="field">
+<label for="phone">मोबाईल नंबर *</label>
+<input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="१० अंकी नंबर" required>
+</div>
+
+<div class="field">
+<label for="role">खेळण्याची भूमिका *</label>
+<select id="role" name="role" required>
+<option value="">भूमिका निवडा</option>
+<option value="Batsman">फलंदाज</option>
+<option value="Bowler">गोलंदाज</option>
+<option value="All-rounder">अष्टपैलू</option>
+<option value="Wicket-keeper">यष्टिरक्षक</option>
+</select>
+</div>
+
+<div class="field">
+<label for="batting_style">फलंदाजीची शैली</label>
+<select id="batting_style" name="batting_style">
+<option value="">लागू नाही</option>
+<option>उजव्या हाताचा फलंदाज</option>
+<option>डाव्या हाताचा फलंदाज</option>
+</select>
+</div>
+
+<div class="field">
+<label for="bowling_style">गोलंदाजीची शैली</label>
+<select id="bowling_style" name="bowling_style">
+<option value="">लागू नाही</option>
+<option>उजव्या हाताने वेगवान</option>
+<option>उजव्या हाताने मध्यमगती</option>
+<option>उजव्या हाताने ऑफ-स्पिन</option>
+<option>उजव्या हाताने लेग-स्पिन</option>
+<option>डाव्या हाताने वेगवान</option>
+<option>डाव्या हाताने मध्यमगती</option>
+<option>डाव्या हाताने ऑर्थोडॉक्स</option>
+<option>डाव्या हाताने रिस्ट-स्पिन</option>
+</select>
+</div>
+
+<div class="field">
+<label for="experience_years">क्रिकेट अनुभव (वर्षे)</label>
+<input id="experience_years" name="experience_years" type="number" min="0" max="40" value="0">
+</div>
+
+<div class="full">
+<button class="submit-btn" id="submitBtn" type="submit">
+नोंदणी करा
+</button>
+<span id="msg" role="status"></span>
+</div>
+
+</div>
+</form>
+</section>
+
+<section class="section">
+
+<h2>📋 नोंदणीकृत खेळाडू</h2>
+
+<div class="stats">
+<div class="stat">
+<strong id="totalCount">0</strong>
+<span>एकूण खेळाडू</span>
+</div>
+<div class="stat">
+<strong id="soldCount">0</strong>
+<span>विकलेले</span>
+</div>
+<div class="stat">
+<strong id="unsoldCount">0</strong>
+<span>न विकलेले</span>
+</div>
+</div>
+
+<div class="filters">
+<input id="searchPlayer" type="search" placeholder="नाव किंवा नंबर शोधा">
+<select id="fRole">
+<option value="">सर्व भूमिका</option>
+<option value="Batsman">फलंदाज</option>
+<option value="Bowler">गोलंदाज</option>
+<option value="All-rounder">अष्टपैलू</option>
+<option value="Wicket-keeper">यष्टिरक्षक</option>
+</select>
+<select id="fStatus">
+<option value="">सर्व स्थिती</option>
+<option value="registered">नोंदणीकृत</option>
+<option value="sold">विकलेला</option>
+<option value="unsold">न विकलेला</option>
+</select>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>नाव</th>
+<th>भूमिका</th>
+<th>वाडी</th>
+<th>वय</th>
+<th>स्थिती</th>
+<th>कृती</th>
+</tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+
+<div id="playerCards" class="player-cards"></div>
+
+<div id="empty" class="empty" hidden>
+अजून कोणताही खेळाडू नोंदणीकृत नाही.
+</div>
+
+</section>
 </main>
+
+<footer>
+🏏 हरेकरवाडी प्रीमियर लीग | सर्व खेळाडूंचे स्वागत आहे!
+</footer>
 
 <script>
 const form = document.getElementById('playerForm');
 const msg = document.getElementById('msg');
 const rows = document.getElementById('rows');
+const cards = document.getElementById('playerCards');
 const empty = document.getElementById('empty');
+
 const fRole = document.getElementById('fRole');
 const fStatus = document.getElementById('fStatus');
+const search = document.getElementById('searchPlayer');
 
-const ROLES = {'Batsman': 'फलंदाज', 'Bowler': 'गोलंदाज', 'All-rounder': 'अष्टपैलू', 'Wicket-keeper': 'यष्टिरक्षक'};
-const STATUSES = {registered: 'नोंदणीकृत', sold: 'विकला गेला', unsold: 'न विकलेला'};
-const FIELDS = {full_name: 'पूर्ण नाव', age: 'वय', city: 'वाडी', phone: 'फोन नंबर', role: 'भूमिका', experience_years: 'अनुभव'};
+const submitBtn = document.getElementById('submitBtn');
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let allPlayers = [];
 
-function say(text, ok) { msg.textContent = text; msg.className = ok ? 'ok' : 'err'; }
+const ROLES = {
+  Batsman: 'फलंदाज',
+  Bowler: 'गोलंदाज',
+  'All-rounder': 'अष्टपैलू',
+  'Wicket-keeper': 'यष्टिरक्षक'
+};
+
+const STATUSES = {
+  registered: 'नोंदणीकृत',
+  sold: 'विकलेला',
+  unsold: 'न विकलेला'
+};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g,
+  c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c])
+);
+
+function say(message, success) {
+  msg.textContent = message;
+  msg.className = success ? 'ok' : 'err';
+}
+
+async function api(url, options = {}) {
+  const res = await fetch(url, options);
+  if (!res.ok) {
+    const error = await res.json().catch(() => ({}));
+    throw new Error(error.detail || 'काहीतरी चूक झाली.');
+  }
+  if (res.status === 204) return null;
+  return res.json();
+}
 
 async function loadPlayers() {
-  const q = new URLSearchParams();
-  if (fRole.value) q.set('role', fRole.value);
-  if (fStatus.value) q.set('status', fStatus.value);
-  const res = await fetch('/api/players?' + q);
-  const players = await res.json();
-  empty.hidden = players.length > 0;
-  rows.innerHTML = players.map(p => `
+  try {
+    const q = new URLSearchParams();
+
+    if (fRole.value) q.set('role', fRole.value);
+    if (fStatus.value) q.set('status', fStatus.value);
+
+    allPlayers = await api('/api/players?' + q);
+    renderPlayers();
+    updateStats();
+  } catch (error) {
+    say('खेळाडूंची माहिती मिळवता आली नाही: ' + error.message, false);
+  }
+}
+
+function updateStats() {
+  document.getElementById('totalCount').textContent = allPlayers.length;
+  document.getElementById('soldCount').textContent =
+    allPlayers.filter(p => p.status === 'sold').length;
+  document.getElementById('unsoldCount').textContent =
+    allPlayers.filter(p => p.status === 'unsold').length;
+}
+
+function renderPlayers() {
+  const term = search.value.trim().toLowerCase();
+
+  const filtered = allPlayers.filter(p =>
+    String(p.full_name || '').toLowerCase().includes(term) ||
+    String(p.phone || '').includes(term)
+  );
+
+  empty.hidden = filtered.length > 0;
+
+  function statusSelect(p) {
+    return `<select class="status-select status" data-id="${p.id}">
+      ${Object.entries(STATUSES).map(([v,t]) =>
+        `<option value="${v}" ${v === p.status ? 'selected' : ''}>${t}</option>`
+      ).join('')}
+    </select>`;
+  }
+
+  function deleteButton(p) {
+    return `<button class="delete-btn" data-del="${p.id}">हटवा</button>`;
+  }
+
+  rows.innerHTML = filtered.map(p => `
     <tr>
       <td><strong>${esc(p.full_name)}</strong><br><small>${esc(p.phone)}</small></td>
       <td>${ROLES[p.role] || esc(p.role)}</td>
       <td>${esc(p.city)}</td>
-      <td>${p.age}</td>
-      <td>
-        <select data-id="${p.id}" class="status" aria-label="${esc(p.full_name)} यांची स्थिती">
-          ${Object.entries(STATUSES).map(([v, t]) => `<option value="${v}" ${v === p.status ? 'selected' : ''}>${t}</option>`).join('')}
-        </select>
-      </td>
-      <td><button class="quiet" data-del="${p.id}">हटवा</button></td>
-    </tr>`).join('');
+      <td>${esc(p.age)}</td>
+      <td>${statusSelect(p)}</td>
+      <td>${deleteButton(p)}</td>
+    </tr>
+  `).join('');
+
+  cards.innerHTML = filtered.map(p => `
+    <article class="player-card">
+      <h3>🏏 ${esc(p.full_name)}</h3>
+      <p>📞 ${esc(p.phone)}</p>
+      <p>🎯 भूमिका: ${ROLES[p.role] || esc(p.role)}</p>
+      <p>📍 वाडी: ${esc(p.city)}</p>
+      <p>🎂 वय: ${esc(p.age)}</p>
+      <div class="card-actions">
+        ${statusSelect(p)}
+        ${deleteButton(p)}
+      </div>
+    </article>
+  `).join('');
 }
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
+
+  if (!form.reportValidity()) return;
+
   const data = Object.fromEntries(new FormData(form));
-  ['age', 'experience_years'].forEach(k => data[k] = data[k] === '' ? null : Number(data[k]));
-  ['batting_style', 'bowling_style'].forEach(k => { if (!data[k]) data[k] = null; });
-  const res = await fetch('/api/players', {
-    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
+
+  if (!/^[0-9]{10}$/.test(data.phone)) {
+    say('कृपया १० अंकी मोबाईल नंबर भरा.', false);
+    return;
+  }
+
+  ['age', 'experience_years'].forEach(k =>
+    data[k] = data[k] === '' ? null : Number(data[k])
+  );
+
+  ['batting_style', 'bowling_style'].forEach(k => {
+    if (!data[k]) data[k] = null;
   });
-  if (res.ok) {
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'नोंदणी सुरू आहे...';
+
+  try {
+    await api('/api/players', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data)
+    });
+
     form.reset();
-    say('खेळाडूची नोंदणी झाली.', true);
-    loadPlayers();
-  } else {
-    const err = await res.json();
-    if (Array.isArray(err.detail)) {
-      const bad = err.detail.map(d => FIELDS[d.loc.slice(-1)[0]] || d.loc.slice(-1)[0]);
-      say('कृपया योग्य माहिती भरा: ' + [...new Set(bad)].join(', '), false);
-    } else {
-      say(err.detail, false);
-    }
+    say('🎉 खेळाडूची नोंदणी यशस्वी झाली!', true);
+    await loadPlayers();
+
+  } catch (error) {
+    say(error.message, false);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'नोंदणी करा';
   }
 });
 
-rows.addEventListener('change', async e => {
-  if (!e.target.classList.contains('status')) return;
-  await fetch(`/api/players/${e.target.dataset.id}/status`, {
-    method: 'PATCH', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({status: e.target.value})
-  });
-  loadPlayers();
-});
+async function handleAction(e) {
+  const status = e.target.closest('.status');
+  const del = e.target.closest('[data-del]');
 
-rows.addEventListener('click', async e => {
-  const id = e.target.dataset.del;
-  if (!id || !confirm('हा खेळाडू हटवायचा का?')) return;
-  await fetch(`/api/players/${id}`, {method: 'DELETE'});
-  loadPlayers();
-});
+  if (status) {
+    try {
+      await api(`/api/players/${status.dataset.id}/status`, {
+        method: 'PATCH',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({status: status.value})
+      });
+      await loadPlayers();
+    } catch (error) {
+      say(error.message, false);
+      await loadPlayers();
+    }
+  }
+
+  if (del) {
+    if (!confirm('हा खेळाडू हटवायचा का?')) return;
+
+    try {
+      await api(`/api/players/${del.dataset.del}`, {
+        method: 'DELETE'
+      });
+      await loadPlayers();
+      say('खेळाडू हटवला आहे.', true);
+    } catch (error) {
+      say(error.message, false);
+    }
+  }
+}
+
+rows.addEventListener('change', handleAction);
+cards.addEventListener('change', handleAction);
+rows.addEventListener('click', handleAction);
+cards.addEventListener('click', handleAction);
 
 fRole.addEventListener('change', loadPlayers);
 fStatus.addEventListener('change', loadPlayers);
+search.addEventListener('input', renderPlayers);
+
 loadPlayers();
 </script>
+
 </body>
 </html>
